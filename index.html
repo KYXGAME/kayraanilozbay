@@ -10,14 +10,14 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --black: #0c0202;         /* Çok koyu bordo/siyah baz */
-    --off-black: #1a0505;     /* Arka plan kırılımları için koyu şarabi */
-    --surface: #260a0a;       /* Kartlar ve statlar için koyu bordo */
-    --border: #3d1414;        /* Sınır çizgileri */
-    --text: #f5e6e6;          /* Hafif krem/beyaz metin */
-    --muted: #a68585;         /* Soluk metinler */
-    --accent: #d4af37;        /* Altın sarısı vurgu */
-    --accent2: #ff4545;       /* Alternatif canlı kırmızı */
+    --black: #0c0202;
+    --off-black: #1a0505;
+    --surface: #260a0a;
+    --border: #3d1414;
+    --text: #f5e6e6;
+    --muted: #a68585;
+    --accent: #d4af37;
+    --accent2: #ff4545;
     --white: #ffffff;
   }
 
@@ -232,7 +232,7 @@
     color: var(--muted); margin-top: 6px;
   }
 
-  /* ── GALERİ (YENİ BÖLÜM) ── */
+  /* ── GALERİ ── */
   #gallery { background: var(--black); }
   .gallery-grid {
     display: grid;
@@ -253,16 +253,16 @@
   }
   .gallery-img-wrapper {
     width: 100%;
-    aspect-ratio: 1 / 1; /* Kare fotoğraflar için */
+    aspect-ratio: 1 / 1;
     overflow: hidden;
     background: #000;
   }
   .gallery-item img {
     width: 100%;
     height: 100%;
-    object-fit: cover; /* Resmi bozmadan kırpıp sığdırır */
+    object-fit: cover;
     transition: transform 0.5s ease;
-    filter: grayscale(20%); /* Tarza uyması için hafif eskitme */
+    filter: grayscale(20%);
   }
   .gallery-item:hover img {
     transform: scale(1.05);
@@ -317,8 +317,136 @@
     padding: 3px 8px;
   }
 
+  /* ── YAZILIM ── */
+  #software {
+    background: var(--black);
+  }
+  .software-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin-bottom: 60px;
+  }
+  .software-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 32px 28px;
+    text-decoration: none;
+    display: flex; flex-direction: column;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .software-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-5px);
+  }
+  .software-icon {
+    font-size: 2rem;
+    margin-bottom: 12px;
+  }
+  .software-name {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .software-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+  .software-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+  }
+  .software-tech span {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    border: 1px solid var(--border);
+    padding: 2px 10px;
+    color: var(--muted);
+    border-radius: 2px;
+  }
+  .software-card:hover .software-tech span {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ── YAZILIM YÖNLENDİRME ALANI ── */
+  .software-cta-area {
+    max-width: 1100px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .software-cta-area p {
+    font-size: 1.05rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 30px;
+  }
+
+  .software-cta-area .cta-link {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+    border-bottom: 1px solid transparent;
+  }
+
+  .software-cta-area .cta-link:hover {
+    color: var(--white);
+    border-bottom-color: var(--accent);
+  }
+
+  .cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 32px;
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    background: var(--surface);
+  }
+
+  .cta-button:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .cta-button.github:hover {
+    background: #24292e;
+    border-color: #fff;
+    color: #fff;
+  }
+
+  .cta-button.instagram:hover {
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    border-color: #fff;
+    color: #fff;
+  }
+
   /* ── PLATFORMS ── */
-  #platforms { background: var(--black); }
+  #platforms { background: var(--off-black); }
   .platforms-grid {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 2px; max-width: 1000px;
@@ -351,7 +479,7 @@
 
   /* ── CONTACT / SOCIAL ── */
   #contact {
-    background: var(--off-black);
+    background: var(--black);
     display: flex; flex-direction: column; align-items: flex-start;
   }
   .contact-inner { max-width: 700px; }
@@ -401,12 +529,16 @@
     #hero { padding: 0 20px 60px; }
     section { padding: 70px 20px; }
     .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .software-cta-area p { font-size: 0.95rem; }
+    .cta-button { padding: 12px 24px; font-size: 0.7rem; }
     footer { padding: 20px; }
   }
 
   @media (max-width: 480px) {
     .nav-links { display: none; }
     .hero-name { font-size: 4.5rem; }
+    .cta-buttons { flex-direction: column; align-items: center; }
+    .cta-button { width: 100%; justify-content: center; }
   }
 </style>
 </head>
@@ -418,6 +550,7 @@
     <li><a href="#about">Hakkında</a></li>
     <li><a href="#gallery">Galeri</a></li>
     <li><a href="#music">Müzikler</a></li>
+    <li><a href="#software">Yazılım</a></li>
     <li><a href="#platforms">Dinle</a></li>
     <li><a href="#contact">İletişim</a></li>
   </ul>
@@ -445,7 +578,7 @@
   <div class="about-grid">
     <div class="about-text">
       <p>
-        Adım <strong>Kayra Anıl Özbay</strong>, sahne adım <strong>KYX</strong>. 2009 doğumlu genç bir Türkçe rap sanatçısıyım. 2023’te yayımladığım F1ruze ile müzik sahnesine adımımı attım, şarkılarımda kendi hayatımdan ve yaşadığım deneyimlerden ilham aldım.
+        Adım <strong>Kayra Anıl Özbay</strong>, sahne adım <strong>KYX</strong>. 2009 doğumlu genç bir Türkçe rap sanatçısıyım. 2023'te yayımladığım F1ruze ile müzik sahnesine adımımı attım, şarkılarımda kendi hayatımdan ve yaşadığım deneyimlerden ilham aldım.
       </p>
       <p>
        <strong>Tübitak 2204-A liseler arası proje yarışması</strong>nda türkiye üçüncülüğü elde edip, kendi yaş grubumun dünyadaki en prestijli fizik yarıması olan <strong>REGENERON ISEF</strong> yarışmasına katılmaya hak kazandım
@@ -556,13 +689,104 @@
       </div>
       <span class="track-badge">Yeni</span>
     </div>
-    <div class="track"><span class="track-num">02</span><span class="track-dot"></span><div class="track-info"><div class="track-title">BİZE GEL (feat. saykoone)</div><div class="track-year">2026 · Single</div></div></div>
-    <div class="track"><span class="track-num">03</span><span class="track-dot"></span><div class="track-info"><div class="track-title">Son Mektup2</div><div class="track-year">2026 · Single</div></div></div>
-    <div class="track"><span class="track-num">04</span><span class="track-dot"></span><div class="track-info"><div class="track-title">ARKA PARK</div><div class="track-year">2026 · Single</div></div></div>
-    <div class="track"><span class="track-num">05</span><span class="track-dot"></span><div class="track-info"><div class="track-title">SAYKOSTYLE (feat. Saykoone)</div><div class="track-year">2026 · Single</div></div></div>
-    <div class="track"><span class="track-num">06</span><span class="track-dot"></span><div class="track-info"><div class="track-title">Eskimiş Okul</div><div class="track-year">2025 · Single</div></div></div>
-    <div class="track"><span class="track-num">07</span><span class="track-dot"></span><div class="track-info"><div class="track-title">Son Mektup</div><div class="track-year">2025 · Single</div></div></div>
-    <div class="track"><span class="track-num">08</span><span class="track-dot"></span><div class="track-info"><div class="track-title">sokaklar</div><div class="track-year">2025 · Single</div></div></div>
+    <div class="track">
+      <span class="track-num">02</span>
+      <span class="track-dot"></span>
+      <div class="track-info">
+        <div class="track-title">BİZE GEL (feat. saykoone)</div>
+        <div class="track-year">2026 · Single</div>
+      </div>
+    </div>
+    <div class="track">
+      <span class="track-num">03</span>
+      <span class="track-dot"></span>
+      <div class="track-info">
+        <div class="track-title">Son Mektup2</div>
+        <div class="track-year">2026 · Single</div>
+      </div>
+    </div>
+    <div class="track">
+      <span class="track-num">04</span>
+      <span class="track-dot"></span>
+      <div class="track-info">
+        <div class="track-title">ARKA PARK</div>
+        <div class="track-year">2026 · Single</div>
+      </div>
+    </div>
+    <div class="track">
+      <span class="track-num">05</span>
+      <span class="track-dot"></span>
+      <div class="track-info">
+        <div class="track-title">SAYKOSTYLE (feat. Saykoone)</div>
+        <div class="track-year">2026 · Single</div>
+      </div>
+    </div>
+    <div class="track">
+      <span class="track-num">06</span>
+      <span class="track-dot"></span>
+      <div class="track-info">
+        <div class="track-title">Eskimiş Okul</div>
+        <div class="track-year">2025 · Single</div>
+      </div>
+    </div>
+    <div class="track">
+      <span class="track-num">07</span>
+      <span class="track-dot"></span>
+      <div class="track-info">
+        <div class="track-title">Son Mektup</div>
+        <div class="track-year">2025 · Single</div>
+      </div>
+    </div>
+    <div class="track">
+      <span class="track-num">08</span>
+      <span class="track-dot"></span>
+      <div class="track-info">
+        <div class="track-title">sokaklar</div>
+        <div class="track-year">2025 · Single</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="software">
+  <div class="section-label">Projeler</div>
+  <h2 class="section-title">YAZILIM</h2>
+
+  <div class="software-grid">
+    <a href="https://github.com/KYXGAME/kayraanilozbay" target="_blank" rel="noopener" class="software-card">
+      <div class="software-icon">💻</div>
+      <div class="software-name">kayraanilozbay</div>
+      <div class="software-desc">Bu web sitesinin kaynak kodu. Kendimi tanıttığım kişisel portfolio sayfası.</div>
+      <div class="software-tech">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+      </div>
+    </a>
+    <a href="https://github.com/KYXGAME/asksitesi" target="_blank" rel="noopener" class="software-card">
+      <div class="software-icon">❤️</div>
+      <div class="software-name">asksitesi</div>
+      <div class="software-desc">Sevgilim için hazırladığım özel ve anlamlı bir web sitesi.</div>
+      <div class="software-tech">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="software-cta-area">
+    <p>
+      Diğer projelerimi ve kodlarımı keşfetmek için beni 
+      <a href="https://github.com/KYXGAME" target="_blank" rel="noopener" class="cta-link">GitHub</a> 
+      ve 
+      <a href="https://www.instagram.com/kayraanilozbay/" target="_blank" rel="noopener" class="cta-link">Instagram</a> 
+      hesaplarımdan takip edebilirsin.
+    </p>
+    <div class="cta-buttons">
+      <a href="https://github.com/KYXGAME" target="_blank" rel="noopener" class="cta-button github">🐙 GitHub'ta Takip Et</a>
+      <a href="https://www.instagram.com/kayraanilozbay/" target="_blank" rel="noopener" class="cta-button instagram">📸 Instagram'da Takip Et</a>
+    </div>
   </div>
 </section>
 
@@ -570,7 +794,7 @@
   <div class="section-label">Müzik Platformları</div>
   <h2 class="section-title">Nerede Dinleyebilirsin?</h2>
   <div class="platforms-grid">
-    <a class="platform-card" href="#" target="_blank" rel="noopener">
+    <a class="platform-card" href="https://open.spotify.com/intl-tr/artist/3ydAW4rXbIOwb62qDOteco?si=njlaHDEiT0y-rbBPuGtduA" target="_blank" rel="noopener">
       <span class="platform-icon">🎵</span>
       <div class="platform-name">Spotify</div>
       <div class="platform-desc">Tüm parçalar ve singlelar</div>
@@ -604,8 +828,9 @@
     <p>Müziklerimi beğendiysen sosyal medyada takip edebilir, iş birliği için Instagram üzerinden ulaşabilirsin.</p>
     <div class="social-links">
       <a class="social-link" href="https://www.instagram.com/kayraanilozbay/" target="_blank" rel="noopener">📸 Instagram</a>
-      <a class="social-link" href="#" target="_blank" rel="noopener">🎵 Spotify</a>
+      <a class="social-link" href="https://open.spotify.com/intl-tr/artist/3ydAW4rXbIOwb62qDOteco?si=njlaHDEiT0y-rbBPuGtduA" target="_blank" rel="noopener">🎵 Spotify</a>
       <a class="social-link" href="https://music.youtube.com/@KYXrap58" target="_blank" rel="noopener">▶ YouTube Music</a>
+      <a class="social-link" href="https://github.com/KYXGAME" target="_blank" rel="noopener">🐙 GitHub</a>
     </div>
   </div>
 </section>
